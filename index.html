@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciencias Naturales - Escuela Nueva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .naturaleza-bg { background-color: #f0fdf4; }
+        .etapa-card { transition: all 0.3s ease; }
+        .etapa-card:hover { transform: translateY(-5px); }
+    </style>
+</head>
+<body class="naturaleza-bg font-sans">
+
+    <nav class="bg-green-600 text-white p-4 shadow-lg flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl">🌿</span>
+            <h1 class="text-xl font-bold uppercase tracking-wider">Mi Escuela Interactiva</h1>
+        </div>
+        <div class="flex gap-4 items-center">
+            <div id="guia-personajes" class="bg-white text-green-800 px-3 py-1 rounded-full text-sm font-bold flex items-center gap-2">
+                👦 Alejo y 👧 Mariana te acompañan
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-6">
+        <header class="mb-8 text-center">
+            <h2 class="text-3xl font-extrabold text-green-900 mb-2">Módulo 1: Los Reinos de la Naturaleza</h2>
+            <p class="text-gray-600 italic">"Aprendemos a cuidar nuestro entorno con amor"</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
+            <button onclick="cambiarEtapa('A')" class="etapa-card bg-orange-100 border-b-4 border-orange-500 p-4 rounded-xl shadow-sm hover:shadow-md">
+                <span class="block text-3xl mb-2">🤔</span>
+                <h3 class="font-bold text-orange-700">Parte A</h3>
+                <p class="text-xs">¿Qué sabemos?</p>
+            </button>
+
+            <button onclick="cambiarEtapa('B')" class="etapa-card bg-blue-100 border-b-4 border-blue-500 p-4 rounded-xl shadow-sm hover:shadow-md">
+                <span class="block text-3xl mb-2">📖</span>
+                <h3 class="font-bold text-blue-700">Parte B</h3>
+                <p class="text-xs">Cuentos y Lecturas</p>
+            </button>
+
+            <button onclick="cambiarEtapa('C')" class="etapa-card bg-purple-100 border-b-4 border-purple-500 p-4 rounded-xl shadow-sm hover:shadow-md">
+                <span class="block text-3xl mb-2">🔬</span>
+                <h3 class="font-bold text-purple-700">Parte C</h3>
+                <p class="text-xs">Ejercicios</p>
+            </button>
+
+            <button onclick="cambiarEtapa('D')" class="etapa-card bg-red-100 border-b-4 border-red-500 p-4 rounded-xl shadow-sm hover:shadow-md">
+                <span class="block text-3xl mb-2">🏠</span>
+                <h3 class="font-bold text-red-700">Parte D</h3>
+                <p class="text-xs">En Familia</p>
+            </button>
+        </div>
+
+        <section id="contenido-pedagogico" class="bg-white p-8 rounded-3xl shadow-xl border-2 border-green-100 min-h-[400px]">
+            <div id="pantalla-inicio" class="text-center">
+                <img src="https://openclipart.org/image/400px/217154" alt="Alejo y Mariana" class="mx-auto w-48 mb-4">
+                <h3 class="text-2xl font-bold text-green-700">¡Hola! Soy Alejo</h3>
+                <p class="text-lg">Haz clic en la <strong>Parte A</strong> para empezar nuestra aventura sobre los seres vivos.</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Lógica de navegación pedagógica
+        const contenidos = {
+            'A': {
+                titulo: "¡A explorar!",
+                icono: "👣 Trabajo Individual",
+                cuerpo: `
+                    <div class="space-y-4">
+                        <p class="text-xl font-medium">Observa a tu alrededor y responde en tu cuaderno virtual:</p>
+                        <div class="bg-orange-50 p-4 rounded-lg italic text-orange-800 border-l-4 border-orange-400">
+                            "Si pudieras ver a través de una lupa mágica en una gota de agua de charco... ¿Qué crees que encontrarías?"
+                        </div>
+                        <textarea class="w-full p-4 border-2 border-orange-200 rounded-lg focus:ring-orange-500" placeholder="Escribe tus ideas aquí..."></textarea>
+                    </div>
+                `
+            },
+            'B': {
+                titulo: "Fundamentación Científica",
+                icono: "👥 Trabajo en Pareja",
+                cuerpo: `
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="flex-1">
+                            <h4 class="text-xl font-bold text-blue-600 mb-2">El Mundo Invisible de Pasteur</h4>
+                            <p class="mb-4">Hace mucho tiempo, la gente no sabía por qué se dañaba la leche. Louis Pasteur descubrió que unos seres pequeñitos llamados <strong>microorganismos</strong> vivían allí...</p>
+                            <button class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Leer cuento completo</button>
+                        </div>
+                        <div class="flex-1 bg-gray-100 p-4 rounded-xl border-dashed border-2 border-blue-300">
+                            <p class="text-sm font-bold text-center">💡 Sabías que...</p>
+                            <p class="text-xs text-center">El Reino Mónera está formado por bacterias que son tan pequeñas que caben miles en la punta de un alfiler.</p>
+                        </div>
+                    </div>
+                `
+            },
+            'C': {
+                titulo: "Práctica: Simulador de Microscopio",
+                icono: "👨‍🏫 Con el Profesor",
+                cuerpo: `
+                    <div class="text-center">
+                        <p class="mb-4">Arrastra el lente para descubrir qué hay en la muestra:</p>
+                        <div class="relative w-64 h-64 mx-auto bg-black rounded-full border-8 border-gray-400 overflow-hidden group">
+                             <div class="absolute inset-0 flex items-center justify-center text-white opacity-20 group-hover:hidden">MUESTRA DE AGUA</div>
+                             <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-[url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Amoeba_proteus.jpg/320px-Amoeba_proteus.jpg')] bg-cover">
+                                <span class="bg-black/50 text-white text-[10px] p-1 rounded">Reino Protista (Amiba)</span>
+                             </div>
+                        </div>
+                        <p class="mt-4 text-sm text-purple-600 font-bold uppercase">¡Has descubierto un microorganismo!</p>
+                    </div>
+                `
+            },
+            'D': {
+                titulo: "Aplicación: Diario de Campo",
+                icono: "👨‍👩‍👧‍👦 Con la Familia",
+                cuerpo: `
+                    <div class="bg-red-50 p-6 rounded-2xl">
+                        <h4 class="font-bold text-red-700 mb-2 underline text-lg">Reto en Casa</h4>
+                        <p class="mb-4">Con ayuda de tus padres, busca en la cocina 3 alimentos que necesiten de seres vivos para existir (Ejemplo: Queso, Pan, Yogurt).</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" placeholder="Alimento" class="p-2 rounded border">
+                            <input type="text" placeholder="¿Qué reino lo produce?" class="p-2 rounded border">
+                        </div>
+                        <p class="mt-6 text-xs text-red-500 font-bold">⚠️ Salud: Recuerda lavar siempre las frutas para eliminar bacterias malas.</p>
+                    </div>
+                `
+            }
+        };
+
+        function cambiarEtapa(letra) {
+            const seccion = contenidos[letra];
+            const contenedor = document.getElementById('contenido-pedagogico');
+            
+            // Animación de salida y entrada
+            contenedor.style.opacity = 0;
+            
+            setTimeout(() => {
+                contenedor.innerHTML = `
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-black text-gray-800">${seccion.titulo}</h3>
+                        <span class="bg-gray-200 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest text-gray-600">
+                            ${seccion.icono}
+                        </span>
+                    </div>
+                    <div class="animate-fade-in">
+                        ${seccion.cuerpo}
+                    </div>
+                `;
+                contenedor.style.opacity = 1;
+            }, 200);
+        }
+    </script>
+
+    <style>
+        .animate-fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</body>
+</html>
